@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#2c2c2c" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="manifest.json" />
+    <title>LifeSync AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Patrick+Hand&family=Special+Elite&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Serif+SC:wght@400;700&family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    
+    <!-- 引入翻译官：Babel -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              paper: '#fdf6e3',
+              'paper-dark': '#f0e6d2',
+              ink: '#2c2c2c',
+              'airmail-red': '#d32f2f',
+              'airmail-blue': '#1976d2',
+              'sepia-ink': '#4a4036',
+            },
+            fontFamily: {
+              typewriter: ['"Courier Prime"', '"Noto Serif SC"', 'serif'],
+              handwriting: ['"Patrick Hand"', '"Ma Shan Zheng"', 'cursive'],
+              heading: ['"Special Elite"', '"ZCOOL+XiaoWei"', 'serif'],
+              newspaper: ['"Playfair Display"', '"Noto Serif SC"', 'serif'],
+            },
+            backgroundImage: {
+              'airmail': "repeating-linear-gradient(45deg, #d32f2f 0, #d32f2f 20px, #fdf6e3 20px, #fdf6e3 40px, #1976d2 40px, #1976d2 60px, #fdf6e3 60px, #fdf6e3 80px)",
+            },
+            keyframes: {
+              'page-enter': {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              'blink': {
+                '0%, 100%': { opacity: '1' },
+                '50%': { opacity: '0' },
+              },
+              'toast-slide': {
+                '0%': { opacity: '0', transform: 'translateX(100%)' },
+                '100%': { opacity: '1', transform: 'translateX(0)' },
+              }
+            },
+            animation: {
+              'page-enter': 'page-enter 0.5s ease-out forwards',
+              'cursor': 'blink 1s step-end infinite',
+              'toast-slide': 'toast-slide 0.3s ease-out forwards',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      ::-webkit-scrollbar { width: 8px; height: 8px; }
+      ::-webkit-scrollbar-track { background: #f0e6d2; }
+      ::-webkit-scrollbar-thumb { background: #8d6e63; border-radius: 4px; }
+      body { 
+        background-color: #2c2c2c; 
+        color: #2c2c2c; 
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior-y: contain;
+      }
+      
+      @keyframes stamp {
+        0% { opacity: 0; transform: scale(2) rotate(10deg); }
+        50% { opacity: 0.8; transform: scale(0.9) rotate(-5deg); }
+        100% { opacity: 1; transform: scale(1) rotate(0deg); }
+      }
+      .animate-stamp { animation: stamp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+      .washi-tape {
+        position: absolute;
+        width: 100px;
+        height: 30px;
+        background: rgba(211, 47, 47, 0.4);
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%) rotate(-2deg);
+        z-index: 10;
+        mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+        border-left: 2px dashed rgba(255,255,255,0.3);
+        border-right: 2px dashed rgba(255,255,255,0.3);
+        pointer-events: none;
+      }
+      
+      .washi-tape-blue { background: rgba(25, 118, 210, 0.4); transform: translateX(-50%) rotate(1deg); }
+      .washi-tape-yellow { background: rgba(255, 235, 59, 0.4); transform: translateX(-50%) rotate(-1deg); }
+
+      .sticky-note {
+        background-color: #fff9c4;
+        box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        transform: rotate(2deg);
+      }
+    </style>
+    
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom": "https://esm.sh/react-dom@^19.2.3",
+    "react-dom/client": "https://esm.sh/react-dom@^19.2.3/client",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "recharts": "https://esm.sh/recharts@^3.6.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <!-- 使用 Babel 实时编译 TSX 文件 -->
+    <script type="text/babel" data-type="module" data-presets="typescript,react" src="index.tsx"></script>
+  </body>
+</html>

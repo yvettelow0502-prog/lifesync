@@ -1,0 +1,9 @@
+
+{
+  "name": "LifeSync AI",
+  "description": "A retro-aesthetic personal digital butler for managing diary, finance, health, and habits.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

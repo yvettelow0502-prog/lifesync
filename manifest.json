@@ -1,0 +1,18 @@
+
+{
+  "short_name": "LifeSync",
+  "name": "LifeSync AI - Personal Butler",
+  "description": "A retro-aesthetic personal digital butler.",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3652/3652191.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#2c2c2c",
+  "background_color": "#fdf6e3"
+}
